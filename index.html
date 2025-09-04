@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🍕 Ultimate Pizza Builder</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #f8c291, #f6e58d);
+    }
+
+    .builder-container {
+      max-width: 750px;
+      margin: 40px auto;
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    h1 {
+      text-align: center;
+      color: #e17055;
+      margin-bottom: 20px;
+      font-size: 2rem;
+    }
+
+    label {
+      display: block;
+      margin-top: 20px;
+      font-weight: 600;
+      color: #2d3436;
+    }
+
+    select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .checkbox-group label {
+      background-color: #ffeaa7;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      margin-right: 6px;
+    }
+
+    .checkbox-group label:hover {
+      background-color: #fdcb6e;
+    }
+
+    button {
+      background-color: #e17055;
+      color: white;
+      border: none;
+      margin-top: 30px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #d35400;
+    }
+
+    .summary {
+      margin-top: 40px;
+      background-color: #f1f2f6;
+      padding: 20px;
+      border-radius: 12px;
+      border-left: 6px solid #e17055;
+    }
+
+    .summary h3 {
+      margin-top: 0;
+      color: #d35400;
+    }
+
+    @media (max-width: 600px) {
+      .builder-container {
+        margin: 20px;
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="builder-container">
+    <h1>🍕 Build Your Dream Pizza</h1>
+
+    <form id="pizzaForm">
+      <label>🍽️ Choose Size:</label>
+      <select name="size">
+        <option value="Small">🧒 Small</option>
+        <option value="Medium">🧑 Medium</option>
+        <option value="Large">🧔 Large</option>
+      </select>
+
+      <label>🍞 Choose Crust:</label>
+      <select name="crust">
+        <option value="Thin Crust">📄 Thin Crust</option>
+        <option value="Thick Crust">🧱 Thick Crust</option>
+        <option value="Cheese Burst">🧀 Cheese Burst</option>
+        <option value="Gluten-Free">🌾 Gluten-Free</option>
+      </select>
+
+      <label>🧀 Cheese Level:</label>
+      <select name="cheese">
+        <option value="Light">🌤️ Light</option>
+        <option value="Normal">🌥️ Normal</option>
+        <option value="Extra">🌕 Extra Cheese</option>
+      </select>
+
+      <label>🌶️ Spice Level:</label>
+      <select name="spice">
+        <option value="Mild">😌 Mild</option>
+        <option value="Medium">😋 Medium</option>
+        <option value="Hot">🔥 Hot</option>
+      </select>
+
+      <label>🍕 Select Toppings:</label>
+      <div class="checkbox-group">
+        <label><input type="checkbox" value="🧀 Cheese" /> 🧀 Cheese</label>
+        <label><input type="checkbox" value="🍖 Pepperoni" /> 🍖 Pepperoni</label>
+        <label><input type="checkbox" value="🍄 Mushrooms" /> 🍄 Mushrooms</label>
+        <label><input type="checkbox" value="🫒 Olives" /> 🫒 Olives</label>
+        <label><input type="checkbox" value="🌶️ Jalapeños" /> 🌶️ Jalapeños</label>
+        <label><input type="checkbox" value="🧅 Onions" /> 🧅 Onions</label>
+      </div>
+
+      <label>🧂 Add-ons:</label>
+      <div class="checkbox-group">
+        <label><input type="checkbox" value="🍅 Extra Sauce" /> 🍅 Extra Sauce</label>
+        <label><input type="checkbox" value="🧀 Stuffed Crust" /> 🧀 Stuffed Crust</label>
+        <label><input type="checkbox" value="🧄 Garlic Dip" /> 🧄 Garlic Dip</label>
+      </div>
+
+      <label>🥤 Beverage Pairing:</label>
+      <select name="beverage">
+        <option value="🚫 None">🚫 None</option>
+        <option value="🥤 Cola">🥤 Cola</option>
+        <option value="🍋 Lemonade">🍋 Lemonade</option>
+        <option value="🧊 Iced Tea">🧊 Iced Tea</option>
+      </select>
+
+      <label>📦 Packaging Preference:</label>
+      <select name="packaging">
+        <option value="🌱 Eco-Friendly">🌱 Eco-Friendly</option>
+        <option value="📦 Standard Box">📦 Standard Box</option>
+        <option value="🎁 Gift Wrap">🎁 Gift Wrap</option>
+      </select>
+
+      <label>🚚 Delivery Preference:</label>
+      <select name="delivery">
+        <option value="⏳ Standard">⏳ Standard</option>
+        <option value="⚡ Express">⚡ Express</option>
+        <option value="🏃 Pickup">🏃 Pickup</option>
+      </select>
+
+      <button type="submit">✅ Place Order</button>
+    </form>
+
+    <div class="summary" id="orderSummary">
+      <h3>📝 Order Summary</h3>
+      <p>Your customized pizza will appear here!</p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("pizzaForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const form = e.target;
+      const size = form.size.value;
+      const crust = form.crust.value;
+      const cheese = form.cheese.value;
+      const spice = form.spice.value;
+      const beverage = form.beverage.value;
+      const packaging = form.packaging.value;
+      const delivery = form.delivery.value;
+
+      const toppings = Array.from(form.querySelectorAll("input[type='checkbox']:checked"))
+        .filter(el => el.parentElement.parentElement.previousElementSibling.textContent.includes("Toppings"))
+        .map(el => el.value);
+
+      const addons = Array.from(form.querySelectorAll("input[type='checkbox']:checked"))
+        .filter(el => el.parentElement.parentElement.previousElementSibling.textContent.includes("Add-ons"))
+        .map(el => el.value);
+
+      const summary = `
+        🍽️ <strong>Size:</strong> ${size}<br>
+        🍞 <strong>Crust:</strong> ${crust}<br>
+        🧀 <strong>Cheese Level:</strong> ${cheese}<br>
+        🌶️ <strong>Spice Level:</strong> ${spice}<br>
+        🍕 <strong>Toppings:</strong> ${toppings.join(", ") || "None"}<br>
+        🧂 <strong>Add-ons:</strong> ${addons.join(", ") || "None"}<br>
+        🥤 <strong>Beverage:</strong> ${beverage}<br>
+        📦 <strong>Packaging:</strong> ${packaging}<br>
+        🚚 <strong>Delivery:</strong> ${delivery}
+      `;
+
+      document.getElementById("orderSummary").innerHTML = `<h3>📝 Order Summary</h3><p>${summary}</p>`;
+    });
+  </script>
+</body>
+</html>
